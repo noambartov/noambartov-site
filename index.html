@@ -453,7 +453,7 @@
       <div class="mod" data-src="https://noambartov.github.io/toys/sample_radio.html"><button type="button" class="mod-head" aria-expanded="false"><span class="scw"></span><span class="led" style="--led:#c86fa8"></span><span class="mod-name">sample radio</span><span class="jack"></span><span class="scw"></span></button><div class="mod-body"></div></div>
     </div>
     <!-- תרגול תורת המוזיקה: קישור זמני, נחליט בהמשך איך לשלב -->
-    <p class="center"><a href="https://noambartov.github.io/others/index.html" target="_blank" rel="noopener"><span data-l="he">תרגול תורת המוזיקה בעברית!</span><span data-l="en">music theory practice (in Hebrew) ↗</span></a></p>
+    <p class="center"><a href="https://noambartov.github.io/others/index.html?from=noambartov.com" target="_blank" rel="noopener"><span data-l="he">תרגול תורת המוזיקה בעברית!</span><span data-l="en">music theory practice (in Hebrew) ↗</span></a></p>
   </div>
 </section>
 
@@ -721,11 +721,14 @@
   (function () {
     var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxRVIV47NvbUdMwBFHFoeFL36SnqYglsOrShJeSt2T9_vItUDrVe6Ol6n2fK-Mgzm3w/exec';
     if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    // ?me=1 מסמן את הדפדפן הזה כשל נעם: הכניסות ממנו נרשמות תחת "אתר אישי (אני)". ?me=0 מבטל
+    var q = new URLSearchParams(location.search), owner = false;
+    try { if (q.get('me') === '1') localStorage.setItem('visit-counter-owner', '1'); if (q.get('me') === '0') localStorage.removeItem('visit-counter-owner'); owner = !!localStorage.getItem('visit-counter-owner'); } catch (e) {}
     var first = false;
     try { first = !localStorage.getItem('visit-counter-seen'); if (first) localStorage.setItem('visit-counter-seen', '1'); } catch (e) {}
     var from = '';
     try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.hostname !== location.hostname) from = r.hostname; } catch (e) {}
-    var data = JSON.stringify({ site: 'אתר אישי', page: location.pathname + location.hash, from: from,
+    var data = JSON.stringify({ site: owner ? 'אתר אישי (אני)' : 'אתר אישי', page: location.pathname + location.hash, from: from,
       device: matchMedia('(pointer: coarse)').matches ? 'טלפון/טאבלט' : 'מחשב', first: first });
     try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, data)) return; } catch (e) {}
     fetch(ENDPOINT, { method: 'POST', body: data, mode: 'no-cors', keepalive: true }).catch(function () {});
