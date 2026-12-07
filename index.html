@@ -715,5 +715,21 @@
     });
   });
 </script>
+<script>
+  // ספירת כניסות לגיליון Google של נעם (אותו גיליון של אתר תורת המוזיקה).
+  // נשלח רק: שם האתר, מאיפה הגיעו, טלפון או מחשב, והאם זה ביקור ראשון. בלי מידע מזהה.
+  (function () {
+    var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxRVIV47NvbUdMwBFHFoeFL36SnqYglsOrShJeSt2T9_vItUDrVe6Ol6n2fK-Mgzm3w/exec';
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+    var first = false;
+    try { first = !localStorage.getItem('visit-counter-seen'); if (first) localStorage.setItem('visit-counter-seen', '1'); } catch (e) {}
+    var from = '';
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.hostname !== location.hostname) from = r.hostname; } catch (e) {}
+    var data = JSON.stringify({ site: 'אתר אישי', page: location.pathname + location.hash, from: from,
+      device: matchMedia('(pointer: coarse)').matches ? 'טלפון/טאבלט' : 'מחשב', first: first });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, data)) return; } catch (e) {}
+    fetch(ENDPOINT, { method: 'POST', body: data, mode: 'no-cors', keepalive: true }).catch(function () {});
+  })();
+</script>
 </body>
 </html>
