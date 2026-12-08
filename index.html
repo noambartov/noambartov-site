@@ -298,6 +298,7 @@
   /* 4ב: רסיסי נייר ליד כותרת כל עמוד. צבע ראשי לפי העמוד, רסיס קטן בצבע השני */
   .page-title{position:relative;width:fit-content;margin-inline:auto;--s1:var(--accent);--s2:var(--blue)}
   #orchestral .page-title{--s1:var(--blue);--s2:var(--accent)}
+  @media (min-width:640px){#orchestral > .wrap > .grid{grid-template-columns:repeat(2,1fr)}}
   .page-title::before,.page-title::after{content:"";position:absolute;pointer-events:none;opacity:.55}
   .page-title::before{width:.75em;height:.5em;background:var(--s1);inset-inline-end:-.95em;top:.05em;clip-path:polygon(4% 22%,78% 0,100% 62%,30% 100%);transform:rotate(-8deg)}
   .page-title::after{width:.45em;height:.32em;background:var(--s2);inset-inline-start:-.75em;bottom:.12em;clip-path:polygon(0 30%,70% 0,100% 80%,20% 100%);transform:rotate(24deg)}
