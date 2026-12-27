@@ -18,7 +18,7 @@
     else if (location.hash === '#form') l = 'he';
     else { try { l = localStorage.getItem('lang'); } catch (e) {} }
     if (l !== 'he' && l !== 'en') l = /^he|^iw/i.test(navigator.language || '') ? 'he' : 'en';
-    document.documentElement.className = 'js';
+    document.documentElement.className = 'js' + (new Date() >= new Date(2027, 0, 1) ? ' single-out' : '');
     document.documentElement.lang = l;
     document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
   })();
@@ -302,6 +302,12 @@
   .page-title::before,.page-title::after{content:"";position:absolute;pointer-events:none;opacity:.55}
   .page-title::before{width:.75em;height:.5em;background:var(--s1);inset-inline-end:-.95em;top:.05em;clip-path:polygon(4% 22%,78% 0,100% 62%,30% 100%);transform:rotate(-8deg)}
   .page-title::after{width:.45em;height:.32em;background:var(--s2);inset-inline-start:-.75em;bottom:.12em;clip-path:polygon(0 30%,70% 0,100% 80%,20% 100%);transform:rotate(24deg)}
+
+  /* קישור לדף הסינגל. הנוסח מתחלף לבד ב-1.1.2027 */
+  .new-single{text-align:center;margin:6px 16px 18px;font-size:1.15rem;line-height:1.5}
+  .new-single a{display:inline-block;padding:8px 4px;color:#A85F40;text-decoration:underline;text-underline-offset:4px}
+  html[lang=he] .new-single{font-weight:400}
+  html:not(.single-out) .new-single .out, html.single-out .new-single .soon{display:none}
 </style>
 </head>
 <body>
@@ -321,6 +327,7 @@
 <section id="home">
   <picture><source media="(max-width:600px)" srcset="images/noam-mobile.jpg" width="620" height="620"><img class="hero-img" src="images/noam.jpg" width="1600" height="1067" alt="Noam Bartov in his home studio" fetchpriority="high"></picture>
   <div class="credit-row"><a class="credit" href="https://yuvalurbach.myportfolio.com/" target="_blank" rel="noopener"><span data-l="en">photo: Yuval Urbach</span><span data-l="he">צילום: יובל אורבך</span></a></div>
+  <p class="new-single"><a href="/january/"><span data-l="he"><span class="soon">סינגל חדש ב-1 בינואר: 1 בינואר, לילה</span><span class="out">סינגל חדש: 1 בינואר, לילה</span></span><span data-l="en"><span class="soon">New single out January 1: January 1st, Night</span><span class="out">New single: January 1st, Night</span></span></a></p>
 </section>
 
 <!-- המודעה בפייסבוק מפנה ל-#form, לכן ה-id הזה חייב להישאר -->
@@ -427,6 +434,7 @@
   <div class="wrap">
     <h1 class="page-title"><span data-l="en">Listen</span><span data-l="he">סטרימינג</span></h1>
     <h2><span data-l="en">some streaming links to my work</span><span data-l="he">להאזנה בשירותי הסטרימינג</span></h2>
+    <p class="new-single"><a href="/january/"><span data-l="he"><span class="soon">סינגל חדש ב-1 בינואר: 1 בינואר, לילה</span><span class="out">סינגל חדש: 1 בינואר, לילה</span></span><span data-l="en"><span class="soon">New single out January 1: January 1st, Night</span><span class="out">New single: January 1st, Night</span></span></a></p>
     <div class="grid embed">
       <iframe loading="lazy" title="Spotify" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/artist/4x23q9U8QO3xhFk39a7l5Q"></iframe>
       <iframe loading="lazy" title="Apple Music" height="175" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/song/brick-live/1819152478"></iframe>
