@@ -12,6 +12,18 @@
 <meta property="og:image" content="https://noambartov.com/january/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://noambartov.com/january/">
+<link rel="alternate" hreflang="he" href="https://noambartov.com/january/?lang=he">
+<link rel="alternate" hreflang="en" href="https://noambartov.com/january/?lang=en">
+<script>
+  // אותה בחירת שפה כמו באתר: ?lang= > בחירה שמורה > שפת הדפדפן
+  (function () {
+    var l = new URLSearchParams(location.search).get('lang');
+    if (l !== 'he' && l !== 'en') { l = null; try { l = localStorage.getItem('lang'); } catch (e) {} }
+    if (l !== 'he' && l !== 'en') l = /^he|^iw/i.test(navigator.language || '') ? 'he' : 'en';
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
@@ -38,7 +50,12 @@
   .btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 28px;border:1px solid var(--pale);border-radius:3px;color:var(--snow);text-decoration:none}
   .btn.main{background:var(--pale);color:#1a1f1e;font-weight:500}
   .btn:hover{opacity:.86}
-  [hidden]{display:none!important}
+  [hidden],html[lang=he] [data-l=en],html[lang=en] [data-l=he]{display:none!important}
+  html[lang=en] body,html[lang=en] h1,html[lang=en] h2{font-family:'EB Garamond','Frank Ruhl Libre','Times New Roman',serif}
+  html[lang=en] h1{font-size:clamp(46px,9.4vw,120px)}
+  .lang{position:absolute;top:14px;left:14px;direction:ltr;z-index:2;display:flex;border:1px solid var(--pale);border-radius:999px;overflow:hidden;background:rgba(20,25,26,.6)}
+  .lang button{font:inherit;font-size:16px;line-height:1.3;min-height:44px;padding:6px 16px;border:0;background:none;color:var(--snow);cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--pale);color:#1a1f1e}
 
   .story{background:var(--sepia);color:var(--ink)}
   .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding-block:80px}
@@ -61,17 +78,18 @@
 </head>
 <body>
 <header class="hero">
+  <div class="lang" role="group" aria-label="Language / שפה"><button type="button" data-set-lang="he" lang="he">עברית</button><button type="button" data-set-lang="en" lang="en">English</button></div>
   <img src="landscape.jpg" width="1500" height="1130" alt="" fetchpriority="high">
   <div class="wrap">
-    <p class="when" id="when">סינגל חדש, יוצא ב-1 בינואר 2027</p>
-    <h1>1 בינואר, לילה</h1>
-    <p class="en"><bdi lang="en">January 1st, Night</bdi></p>
-    <p class="by">נעם ברטוב ונעה שירה</p>
+    <p class="when" id="when"><span data-l="he">סינגל חדש, יוצא ב-1 בינואר 2027</span><span data-l="en">New single, out January 1, 2027</span></p>
+    <h1><span data-l="he">1 בינואר, לילה</span><span data-l="en">January 1st, Night</span></h1>
+    <p class="en"><span data-l="he"><bdi>January 1st, Night</bdi></span><span data-l="en" style="font-style:normal"><bdi>1 בינואר, לילה</bdi></span></p>
+    <p class="by"><span data-l="he">נעם ברטוב ונעה שירה</span><span data-l="en">Noam Bartov feat. Noa Shira</span></p>
     <div class="btns">
-      <a class="btn main" id="remind" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=20270101/20270102&amp;text=%D7%99%D7%95%D7%A6%D7%90%20%D7%94%D7%99%D7%95%D7%9D%3A%201%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8%2C%20%D7%9C%D7%99%D7%9C%D7%94&amp;details=https%3A%2F%2Fnoambartov.com%2Fjanuary%2F">תזכורת ליום היציאה</a>
+      <a class="btn main" id="remind" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=20270101/20270102&amp;text=%D7%99%D7%95%D7%A6%D7%90%20%D7%94%D7%99%D7%95%D7%9D%3A%201%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8%2C%20%D7%9C%D7%99%D7%9C%D7%94&amp;details=https%3A%2F%2Fnoambartov.com%2Fjanuary%2F"><span data-l="he">תזכורת ליום היציאה</span><span data-l="en">Remind me on release day</span></a>
       <!-- אחרי היציאה: להחליף לקישור הישיר של השיר -->
-      <a class="btn main" id="listen" hidden target="_blank" rel="noopener" href="https://open.spotify.com/artist/4x23q9U8QO3xhFk39a7l5Q">להאזנה ב-Spotify</a>
-      <a class="btn" href="/?lang=he#orchestral">לביצוע בוילנה</a>
+      <a class="btn main" id="listen" hidden target="_blank" rel="noopener" href="https://open.spotify.com/artist/4x23q9U8QO3xhFk39a7l5Q"><span data-l="he">להאזנה ב-Spotify</span><span data-l="en">Listen on Spotify</span></a>
+      <a class="btn" href="/#orchestral"><span data-l="he">לביצוע בוילנה</span><span data-l="en">The Vilnius performance</span></a>
     </div>
   </div>
 </header>
@@ -79,7 +97,7 @@
 <main>
   <section class="story">
     <div class="wrap cols">
-      <p>לחן שלי לשיר של אבות ישורון. הלחן אמנם חדש אבל כבר עבר כמה גלגולים. התחיל כתרגיל לקול ופסנתר, המריא לתחרות בוילנה בעיבוד לתזמורת מיתרים וזמרת, ועכשיו נוחת בסטרימינג בגירסת אולפן: גיטרות שלי והגשה של הזמרת הנפלאה נעה שירה.</p>
+      <p><span data-l="he">לחן שלי לשיר של אבות ישורון. הלחן אמנם חדש אבל כבר עבר כמה גלגולים. התחיל כתרגיל לקול ופסנתר, המריא לתחרות בוילנה בעיבוד לתזמורת מיתרים וזמרת, ועכשיו נוחת בסטרימינג בגירסת אולפן: גיטרות שלי והגשה של הזמרת הנפלאה נעה שירה.</span><span data-l="en">My setting of a poem by Avot Yeshurun. The melody is new, but it has already been through a few incarnations. It began as an exercise for voice and piano, took off to a competition in Vilnius in an arrangement for string orchestra and singer, and now lands on streaming in a studio version: guitars by me, sung by the wonderful Noa Shira.</span></p>
       <img src="cover.jpg" width="1000" height="1000" alt="עטיפת הסינגל January 1st, Night: עצים מכוסי כפור על גבעה מושלגת">
     </div>
   </section>
@@ -87,42 +105,59 @@
   <section id="vilnius">
     <div class="wrap cols">
       <div>
-        <h2>הביצוע בוילנה</h2>
-        <button class="yt" type="button" aria-label="הפעלת הסרטון: הביצוע בוילנה"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1f1e" d="M8 5v14l11-7z"/></svg></span></button>
-        <p class="more"><a href="/?lang=he#orchestral">לדף היצירות באתר</a></p>
+        <h2><span data-l="he">הביצוע בוילנה</span><span data-l="en">The Vilnius performance</span></h2>
+        <button class="yt" type="button" aria-label="Play video"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1f1e" d="M8 5v14l11-7z"/></svg></span></button>
+        <p class="more"><a href="/#orchestral"><span data-l="he">לדף היצירות באתר</span><span data-l="en">More of my compositions</span></a></p>
       </div>
       <div>
-        <h2>קרדיטים</h2>
+        <h2><span data-l="he">קרדיטים</span><span data-l="en">Credits</span></h2>
         <dl>
-          <dt>מילים</dt><dd>אבות ישורון</dd>
-          <dt>לחן וגיטרות</dt><dd>נעם ברטוב</dd>
-          <dt>שירה</dt><dd>נעה שירה</dd>
-          <dt>צילום העטיפה</dt><dd>יאן בולהק, נוף חורפי בוילנה, שנות השלושים. המוזיאון לצילום בקרקוב, נחלת הכלל</dd>
+          <dt><span data-l="he">מילים</span><span data-l="en">Words</span></dt><dd><span data-l="he">אבות ישורון</span><span data-l="en">Avot Yeshurun</span></dd>
+          <dt><span data-l="he">לחן וגיטרות</span><span data-l="en">Music and guitars</span></dt><dd><span data-l="he">נעם ברטוב</span><span data-l="en">Noam Bartov</span></dd>
+          <dt><span data-l="he">שירה</span><span data-l="en">Vocals</span></dt><dd><span data-l="he">נעה שירה</span><span data-l="en">Noa Shira</span></dd>
+          <dt><span data-l="he">צילום העטיפה</span><span data-l="en">Cover photo</span></dt><dd><span data-l="he">יאן בולהק, נוף חורפי בוילנה, שנות השלושים. המוזיאון לצילום בקרקוב, נחלת הכלל</span><span data-l="en">Jan Bułhak, Winter Landscape, Vilnius, 1930s. Museum of Photography in Kraków, public domain</span></dd>
         </dl>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>נעם ברטוב, מלחין ומפיק מוזיקלי</span><a class="en" href="/?lang=he" dir="ltr">noambartov.com</a></div></footer>
+<footer><div class="wrap"><span><span data-l="he">נעם ברטוב, מלחין ומפיק מוזיקלי</span><span data-l="en">Noam Bartov, composer &amp; music producer</span></span><a class="en" href="/" dir="ltr">noambartov.com</a></div></footer>
 
 <script>
 {
   const now = new Date();
   const days = Math.round((new Date(2027, 0, 1) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-  const when = document.getElementById('when');
+  const root = document.documentElement, he = document.querySelector('#when [data-l=he]'), en = document.querySelector('#when [data-l=en]');
   if (days <= 0) {
-    when.textContent = 'הסינגל יצא';
+    he.textContent = 'הסינגל יצא';
+    en.textContent = 'Out now';
     document.getElementById('remind').hidden = true;
     document.getElementById('listen').hidden = false;
   } else {
-    when.textContent += '. ' + (days === 1 ? 'מחר' : days === 2 ? 'עוד יומיים' : 'עוד ' + days + ' ימים');
+    he.textContent += '. ' + (days === 1 ? 'מחר' : days === 2 ? 'עוד יומיים' : 'עוד ' + days + ' ימים');
+    en.textContent += '. ' + (days === 1 ? 'Tomorrow' : days + ' days to go');
   }
+  const cover = document.querySelector('.story img'), remind = document.getElementById('remind');
+  const setLang = l => {
+    root.lang = l;
+    root.dir = l === 'he' ? 'rtl' : 'ltr';
+    document.title = l === 'he' ? '1 בינואר, לילה | נעם ברטוב ונעה שירה' : 'January 1st, Night | Noam Bartov feat. Noa Shira';
+    cover.alt = l === 'he' ? 'עטיפת הסינגל January 1st, Night: עצים מכוסי כפור על גבעה מושלגת' : 'Single cover, January 1st, Night: frost-covered trees on a snowy hill';
+    remind.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270101/20270102&text=' + encodeURIComponent(l === 'he' ? 'יוצא היום: 1 בינואר, לילה' : 'Out today: January 1st, Night') + '&details=' + encodeURIComponent('https://noambartov.com/january/');
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === l));
+  };
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    setLang(b.dataset.setLang);
+    try { localStorage.setItem('lang', b.dataset.setLang); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+  }));
+  setLang(root.lang);
   const yt = document.querySelector('.yt');
   yt.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/FgQuHYISICU?autoplay=1';
-    f.title = 'הביצוע בוילנה';
+    f.title = root.lang === 'he' ? 'הביצוע בוילנה' : 'The Vilnius performance';
     f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     yt.replaceChildren(f);
   }, { once: true });
