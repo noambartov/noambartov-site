@@ -105,12 +105,12 @@
   <section id="vilnius">
     <div class="wrap cols">
       <div>
-        <h2><span data-l="he">הביצוע בוילנה</span><span data-l="en">The Vilnius performance</span></h2>
+        <h2><span data-l="he">עיבוד לתזמורת מיתרים</span><span data-l="en">String orchestra version</span></h2>
         <button class="yt" type="button" aria-label="Play video"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1f1e" d="M8 5v14l11-7z"/></svg></span></button>
         <p class="more"><a href="/#orchestral"><span data-l="he">לדף היצירות באתר</span><span data-l="en">More of my compositions</span></a></p>
       </div>
       <div>
-        <h2><span data-l="he">קרדיטים</span><span data-l="en">Credits</span></h2>
+        <h2><span data-l="he">גרסת הפקת אולפן: קרדיטים</span><span data-l="en">Studio version: credits</span></h2>
         <dl>
           <dt><span data-l="he">מילים</span><span data-l="en">Words</span></dt><dd><span data-l="he">אבות ישורון</span><span data-l="en">Avot Yeshurun</span></dd>
           <dt><span data-l="he">לחן וגיטרות</span><span data-l="en">Music and guitars</span></dt><dd><span data-l="he">נעם ברטוב</span><span data-l="en">Noam Bartov</span></dd>
@@ -130,8 +130,8 @@
   const days = Math.round((new Date(2027, 0, 1) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   const root = document.documentElement, he = document.querySelector('#when [data-l=he]'), en = document.querySelector('#when [data-l=en]');
   if (days <= 0) {
-    he.textContent = 'הסינגל יצא';
-    en.textContent = 'Out now';
+    he.textContent = 'הסינגל יצא: גרסת הפקת אולפן';
+    en.textContent = 'Out now: the studio version';
     document.getElementById('remind').hidden = true;
     document.getElementById('listen').hidden = false;
     document.getElementById('ytmusic').hidden = false;
@@ -158,7 +158,7 @@
   yt.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/FgQuHYISICU?autoplay=1';
-    f.title = root.lang === 'he' ? 'הביצוע בוילנה' : 'The Vilnius performance';
+    f.title = root.lang === 'he' ? 'עיבוד לתזמורת מיתרים, וילנה 2026' : 'String orchestra version, Vilnius 2026';
     f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     yt.replaceChildren(f);
   }, { once: true });
