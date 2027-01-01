@@ -64,10 +64,8 @@
   .story img{display:block;width:100%;height:auto;box-shadow:0 18px 40px rgba(50,38,14,.38)}
 
   h2{font-size:34px;line-height:1.15;margin-bottom:18px}
-  .yt{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer;background:#000 url(https://i.ytimg.com/vi/FgQuHYISICU/hqdefault.jpg) center/cover}
-  .yt span{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--pale);display:grid;place-items:center}
-  .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .more{margin:14px 0 0}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--pale)}
+  .credits .wrap{padding-block:72px 56px}
+  .more{margin:44px 0 0;font-size:18px}.more a{display:inline-flex;align-items:center;min-height:44px;color:var(--pale)}
   dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px}
   dt{color:#c9bd93}dd{margin:0}
   footer{border-top:1px solid #3b4442}
@@ -89,7 +87,6 @@
       <a class="btn main" id="remind" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=20270101/20270102&amp;text=%D7%99%D7%95%D7%A6%D7%90%20%D7%94%D7%99%D7%95%D7%9D%3A%201%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8%2C%20%D7%9C%D7%99%D7%9C%D7%94&amp;details=https%3A%2F%2Fnoambartov.com%2Fjanuary%2F"><span data-l="he">תזכורת ליום היציאה</span><span data-l="en">Remind me on release day</span></a>
       <a class="btn main" id="listen" hidden target="_blank" rel="noopener" href="https://open.spotify.com/album/6NhLcy6MmjrIVxcecaUKOl"><span data-l="he">להאזנה ב-Spotify</span><span data-l="en">Listen on Spotify</span></a>
       <a class="btn" id="ytmusic" hidden target="_blank" rel="noopener" href="https://music.youtube.com/playlist?list=OLAK5uy_kLCtuv70G8ifMPQFUfI6f1gzkesAmOiMo"><span data-l="he">ב-YouTube Music</span><span data-l="en">YouTube Music</span></a>
-      <a class="btn" href="/#orchestral"><span data-l="he">עיבוד לתזמורת מיתרים</span><span data-l="en">String orchestra version</span></a>
     </div>
   </div>
 </header>
@@ -102,22 +99,16 @@
     </div>
   </section>
 
-  <section id="vilnius">
-    <div class="wrap cols">
-      <div>
-        <h2><span data-l="he">עיבוד לתזמורת מיתרים</span><span data-l="en">String orchestra version</span></h2>
-        <button class="yt" type="button" aria-label="Play video"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a1f1e" d="M8 5v14l11-7z"/></svg></span></button>
-        <p class="more"><a href="/#orchestral"><span data-l="he">לדף היצירות באתר</span><span data-l="en">More of my compositions</span></a></p>
-      </div>
-      <div>
-        <h2><span data-l="he">גרסת הפקת אולפן: קרדיטים</span><span data-l="en">Studio version: credits</span></h2>
-        <dl>
-          <dt><span data-l="he">מילים</span><span data-l="en">Words</span></dt><dd><span data-l="he">אבות ישורון</span><span data-l="en">Avot Yeshurun</span></dd>
-          <dt><span data-l="he">לחן וגיטרות</span><span data-l="en">Music and guitars</span></dt><dd><span data-l="he">נעם ברטוב</span><span data-l="en">Noam Bartov</span></dd>
-          <dt><span data-l="he">שירה</span><span data-l="en">Vocals</span></dt><dd><span data-l="he">נעה שירה</span><span data-l="en">Noa Shira</span></dd>
-          <dt><span data-l="he">צילום העטיפה</span><span data-l="en">Cover photo</span></dt><dd><span data-l="he">יאן בולהק, נוף חורפי בוילנה, שנות השלושים. המוזיאון לצילום בקרקוב, נחלת הכלל</span><span data-l="en">Jan Bułhak, Winter Landscape, Vilnius, 1930s. Museum of Photography in Kraków, public domain</span></dd>
-        </dl>
-      </div>
+  <section class="credits">
+    <div class="wrap">
+      <h2><span data-l="he">קרדיטים</span><span data-l="en">Credits</span></h2>
+      <dl>
+        <dt><span data-l="he">מילים</span><span data-l="en">Words</span></dt><dd><span data-l="he">אבות ישורון</span><span data-l="en">Avot Yeshurun</span></dd>
+        <dt><span data-l="he">לחן וגיטרות</span><span data-l="en">Music and guitars</span></dt><dd><span data-l="he">נעם ברטוב</span><span data-l="en">Noam Bartov</span></dd>
+        <dt><span data-l="he">שירה</span><span data-l="en">Vocals</span></dt><dd><span data-l="he">נעה שירה</span><span data-l="en">Noa Shira</span></dd>
+        <dt><span data-l="he">צילום העטיפה</span><span data-l="en">Cover photo</span></dt><dd><span data-l="he">יאן בולהק, נוף חורפי בוילנה, שנות השלושים. המוזיאון לצילום בקרקוב, נחלת הכלל</span><span data-l="en">Jan Bułhak, Winter Landscape, Vilnius, 1930s. Museum of Photography in Kraków, public domain</span></dd>
+      </dl>
+      <p class="more"><a href="/#orchestral"><span data-l="he">לשיר יש גם עיבוד לתזמורת מיתרים</span><span data-l="en">There is also a string orchestra version</span></a></p>
     </div>
   </section>
 </main>
@@ -154,14 +145,6 @@
     history.replaceState(null, '', location.pathname);
   }));
   setLang(root.lang);
-  const yt = document.querySelector('.yt');
-  yt.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/FgQuHYISICU?autoplay=1';
-    f.title = root.lang === 'he' ? 'עיבוד לתזמורת מיתרים, וילנה 2026' : 'String orchestra version, Vilnius 2026';
-    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    yt.replaceChildren(f);
-  }, { once: true });
 }
 </script>
 </body>
